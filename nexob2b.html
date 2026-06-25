@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexoB2B</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap');
+:root{--ink:#0A0A0F;--bg:#F5F4F0;--white:#fff;--accent:#FF4D00;--blue:#1A1AFF;--muted:#9B9B9B;--border:#E0DED8;--green:#00B87C;--gold:#FFB800}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink)}
+.screen{display:none}.screen.active{display:block}
+.nav{background:var(--ink);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 1.25rem;border-bottom:2px solid var(--accent);position:sticky;top:0;z-index:100}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:#fff}.logo b{color:var(--accent)}
+.btn-ghost{background:none;border:1.5px solid #555;color:#fff;padding:7px 16px;font-size:.82rem;border-radius:8px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600}
+.btn-primary{background:var(--accent);border:none;color:#fff;padding:7px 16px;font-size:.82rem;border-radius:8px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:700}
+.hero{background:var(--ink);color:#fff;padding:clamp(3rem,8vw,6rem) 2rem clamp(2.5rem,6vw,5rem);text-align:center}
+.eyebrow{display:inline-block;background:rgba(255,77,0,.15);border:1px solid rgba(255,77,0,.4);color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:1.25rem}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:800;line-height:1.1;margin-bottom:1rem;max-width:640px;margin-left:auto;margin-right:auto}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:.95rem;color:#aaa;max-width:480px;margin:0 auto 2rem;line-height:1.7}
+.hero-btns{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap}
+.btn-hero{background:var(--accent);color:#fff;border:none;padding:13px 28px;border-radius:10px;font-family:'Inter',sans-serif;font-weight:700;font-size:.95rem;cursor:pointer}
+.btn-hero2{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);color:#fff;padding:13px 28px;border-radius:10px;font-family:'Inter',sans-serif;font-weight:600;font-size:.95rem;cursor:pointer}
+.stats{background:var(--white);border-bottom:1px solid var(--border);display:flex;justify-content:center;flex-wrap:wrap;gap:2rem;padding:1.4rem}
+.stat-n{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--accent);text-align:center}
+.stat-l{font-size:.74rem;color:var(--muted);text-align:center}
+.lsec{padding:3rem 1.5rem;max-width:960px;margin:0 auto}
+.lsec-bg{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.sec-eye{font-size:.7rem;font-weight:700;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.sec-t{font-family:'Syne',sans-serif;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:800;margin-bottom:.6rem;color:var(--ink)}#sec-diferenciais{color:#ffffff!important}
+.sec-s{color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:1.75rem}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.1rem}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem}
+.step{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.3rem}
+.step-n{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--border);line-height:1;margin-bottom:.35rem}
+.step-t{font-weight:700;font-size:.9rem;margin-bottom:.25rem}
+.step-d{font-size:.78rem;color:var(--muted);line-height:1.6}
+.feat{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1rem;display:flex;gap:.65rem}
+.feat-i{font-size:.7rem;font-weight:800;border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.feat-t{font-weight:700;font-size:.87rem;margin-bottom:.2rem}
+.feat-d{font-size:.77rem;color:var(--muted);line-height:1.55}
+.lfoot{background:var(--ink);color:#888;padding:1.75rem;text-align:center;font-size:.77rem}
+.lfoot strong{color:#fff}
+.auth-wrap{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;padding:2rem 1rem;background:var(--bg)}
+.acard{background:var(--white);border:1px solid var(--border);border-radius:20px;width:100%;max-width:420px;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.08)}
+.acard-hd{background:var(--ink);padding:1.75rem;text-align:center}
+.alogo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:#fff}
+.alogo b{color:var(--accent)}
+.asub2{font-size:.77rem;color:#888;margin-top:.2rem}
+.atabs{display:flex;border-bottom:1px solid var(--border)}
+.atab{flex:1;padding:.9rem;text-align:center;cursor:pointer;font-weight:600;font-size:.85rem;color:var(--muted);border-bottom:3px solid transparent}
+.atab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.abody{padding:1.5rem}
+.aform{display:none}.aform.on{display:block}
+.fg{margin-bottom:.85rem}
+.fg label{font-size:.77rem;font-weight:600;display:block;margin-bottom:.28rem}
+.fg input,.fg select{width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:8px;font-family:'Inter',sans-serif;font-size:16px;background:var(--bg);color:var(--ink);outline:none}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:.85rem}
+.role{border:2px solid var(--border);border-radius:10px;padding:.85rem;text-align:center;cursor:pointer}
+.role.on{border-color:var(--accent);background:#fff5f2}
+.role-t{font-size:.79rem;font-weight:700}
+.role-s{font-size:.7rem;color:var(--muted)}
+.asumbit{width:100%;background:var(--accent);color:#fff;border:none;padding:11px;border-radius:9px;font-weight:700;font-size:.9rem;cursor:pointer;font-family:'Inter',sans-serif;margin-top:.4rem}
+.anote{font-size:.72rem;color:var(--muted);text-align:center;margin-top:.6rem}
+.aback{display:flex;align-items:center;justify-content:center;padding:.7rem;cursor:pointer;font-size:.79rem;color:var(--muted);border-top:1px solid var(--border)}
+.auth-err{background:#fff0f0;border:1px solid #ffcccc;border-radius:8px;padding:.6rem .9rem;font-size:.78rem;color:#cc0000;margin-bottom:.75rem;display:none}
+.anav{background:var(--ink);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 .75rem;border-bottom:2px solid var(--accent);position:sticky;top:0;z-index:100;gap:.3rem;width:100%}
+.alogo2{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:#fff;white-space:nowrap}
+.alogo2 b{color:var(--accent)}
+.ntabs{display:flex;gap:.1rem;flex:1;justify-content:center}
+.ntab{background:none;border:none;color:#888;padding:5px 6px;border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;font-size:.7rem;display:flex;align-items:center;gap:.2rem;white-space:nowrap}
+.ntab.on{background:rgba(255,77,0,.15);color:var(--accent)}
+.badge{position:absolute;top:-4px;right:-4px;background:#E53935;color:#fff;border-radius:50%;width:16px;height:16px;font-size:.62rem;font-weight:800;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.ntab{position:relative}
+.nav-r{display:flex;align-items:center;gap:.4rem}
+.cpill{background:linear-gradient(135deg,#1A1AFF,#FF4D00);color:#fff;padding:3px 8px;border-radius:20px;font-size:.66rem;font-weight:700;white-space:nowrap;cursor:pointer}
+.nbtn{background:var(--accent);color:#fff;border:none;padding:5px 9px;border-radius:7px;font-weight:700;font-size:.7rem;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap}
+.sair-btn{background:none;border:1px solid #444;color:#888;padding:4px 7px;border-radius:6px;font-size:.66rem;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap}
+.app-content{padding:1rem;max-width:1100px;margin:0 auto;width:100%}
+.view{display:none}.view.on{display:block}
+.feed-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.6rem;max-width:820px}
+.feed-t{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800}
+.feed-t span{color:var(--accent)}
+.feed-s{font-size:.77rem;color:var(--muted);margin-top:2px}
+.search-bar{width:100%;max-width:820px;padding:9px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:'Inter',sans-serif;font-size:16px;background:var(--white);outline:none;margin-bottom:.85rem}
+.chips{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap;max-width:820px}
+.chip{background:var(--white);border:1.5px solid var(--border);padding:5px 12px;border-radius:20px;font-size:.77rem;font-weight:600;cursor:pointer;color:#555}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.dcard{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:1.25rem;margin-bottom:.75rem;position:relative;overflow:hidden;max-width:820px;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:box-shadow .2s}.dcard:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.dcard-stripe{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue);border-radius:4px 0 0 4px}
+.dcard.pinned{border-color:var(--gold)}
+.dcard.pinned .dcard-stripe{background:var(--gold)}
+.pin-banner{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#FFB800,#FF8C00);color:#fff;font-size:.69rem;font-weight:700;padding:5px 11px;margin:-1rem -1rem .85rem;letter-spacing:.04em}
+.ptimer{background:rgba(0,0,0,.18);padding:2px 8px;border-radius:10px}
+.cmeta{display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem;flex-wrap:wrap}
+.ctag{background:#EEF0FF;color:var(--blue);font-size:.67rem;font-weight:700;padding:2px 9px;border-radius:12px}
+.utag{background:#FFF3E0;color:#E65100;font-size:.67rem;font-weight:700;padding:2px 9px;border-radius:12px}
+.ttag{font-size:.69rem;color:var(--muted)}
+.ctitle{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;margin-bottom:.35rem;line-height:1.3;color:var(--ink)}
+.cdesc{font-size:.82rem;color:#555;line-height:1.6;margin-bottom:.65rem}
+.cspecs{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:.7rem}
+.cspec{font-size:.77rem;color:#666}
+.cspec strong{color:var(--ink)}
+.cfoot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.buyer{display:flex;align-items:center;gap:.4rem}
+.bav{width:31px;height:31px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--accent));display:flex;align-items:center;justify-content:center;font-size:.67rem;font-weight:800;color:#fff;flex-shrink:0}
+.bname{font-weight:700;font-size:.79rem}
+.bsub{font-size:.69rem;color:var(--muted)}
+.vbadge{background:#E8F5E9;color:#2E7D32;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:10px}
+.cacts{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.conbtn{background:var(--accent);color:#fff;border:none;padding:8px 16px;border-radius:9px;font-weight:700;font-size:.78rem;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap}
+.delbtn{background:none;border:1.5px solid #ffcccc;color:#cc3333;padding:7px 13px;border-radius:9px;font-size:.75rem;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600}
+.empty-feed{text-align:center;padding:3rem 1rem;color:var(--muted);max-width:820px}
+.chat-wrap{margin:-.85rem;height:calc(100vh - 56px);display:flex;flex-direction:column}
+.chat-lista{padding:1rem;flex:1;overflow-y:auto}
+.chat-lista-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.chat-lista-t{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem}
+.ci{padding:.85rem 1rem;border-bottom:1px solid var(--border);cursor:pointer;display:flex;gap:.65rem;align-items:center;background:var(--white);border-radius:12px;margin-bottom:.5rem}
+.ci.on{background:#EEF0FF}
+.ci-av{width:42px;height:42px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;color:#fff}
+.ci-info{flex:1;min-width:0}
+.ci-name{font-weight:700;font-size:.88rem;margin-bottom:3px}
+.ci-prev{font-size:.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-janela{display:none;flex-direction:column;height:calc(100vh - 56px);margin:-.85rem;background:var(--bg)}
+.chat-top{padding:.8rem 1rem;border-bottom:1px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;position:sticky;top:0}
+.ct-l{display:flex;align-items:center;gap:.55rem}
+.ct-av{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;color:#fff;flex-shrink:0}
+.ct-name{font-weight:700;font-size:.88rem}
+.ct-sub{font-size:.7rem;color:var(--muted)}
+.back-btn{background:none;border:none;color:#555;font-size:1.3rem;cursor:pointer;padding:0 .5rem 0 0;line-height:1}
+.dealb{background:var(--green);color:#fff;border:none;padding:7px 12px;border-radius:8px;font-weight:700;font-size:.77rem;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap}
+.msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.65rem;background:var(--bg);-webkit-overflow-scrolling:touch}
+.sysmsg{align-self:center;background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:5px 11px;font-size:.71rem;color:#856404;text-align:center;max-width:90%}
+.msg{display:flex;flex-direction:column;max-width:75%}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.msg.them{align-self:flex-start;align-items:flex-start}
+.mbub{padding:9px 13px;border-radius:14px;font-size:.85rem;line-height:1.55;word-break:break-word}
+.msg.me .mbub{background:var(--blue);color:#fff;border-bottom-right-radius:3px}
+.msg.them .mbub{background:var(--white);color:var(--ink);border:1px solid var(--border);border-bottom-left-radius:3px}
+.mtime{font-size:.66rem;color:var(--muted);margin-top:3px}
+.msg-img{max-width:200px;max-height:200px;border-radius:10px;cursor:pointer;display:block}
+.msg-pdf{display:flex;align-items:center;gap:.5rem;background:#f0f0ee;border-radius:9px;padding:.5rem .75rem;font-size:.78rem;text-decoration:none;color:var(--ink)}
+.chat-inp{padding:.75rem 1rem;background:var(--white);border-top:1px solid var(--border);flex-shrink:0;position:sticky;bottom:0}
+.inprow{display:flex;gap:.5rem;align-items:flex-end;width:100%;overflow:hidden}
+.msginp{flex:1;border:1.5px solid var(--border);border-radius:10px;padding:9px 12px;font-family:'Inter',sans-serif;font-size:16px;resize:none;min-height:42px;max-height:110px;outline:none;background:var(--bg)}
+.sendb{background:var(--blue);color:#fff;border:none;width:42px;height:42px;border-radius:10px;cursor:pointer;font-size:1rem;flex-shrink:0}
+.attbtn{background:var(--bg);border:1.5px solid var(--border);color:#555;width:42px;height:42px;border-radius:10px;cursor:pointer;font-size:.75rem;flex-shrink:0}
+.cr-hero{background:var(--ink);color:#fff;border-radius:14px;padding:1.5rem 1.75rem;margin-bottom:1.25rem}
+.cr-hero h2{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;margin-bottom:.3rem}
+.cr-hero p{color:#aaa;font-size:.83rem;line-height:1.6}
+.sechd{font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;margin-bottom:.85rem;margin-top:1.25rem}
+.pin-cards{display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.25rem}
+.pin-card{background:var(--white);border:2px solid var(--border);border-radius:14px;padding:1.1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:relative}
+.pin-card.pop{border-color:var(--accent)}
+.pin-card-badge{position:absolute;top:-10px;left:14px;background:var(--accent);color:#fff;font-size:.62rem;font-weight:700;padding:2px 10px;border-radius:9px;white-space:nowrap}
+.pin-card-title{font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;margin-bottom:.2rem}
+.pin-card-price{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;color:var(--blue)}
+.pin-card-price span{font-size:.8rem;font-weight:400;color:var(--muted)}
+.pin-card-perks{list-style:none;font-size:.77rem;color:#555;margin-top:.45rem;line-height:1.9}
+.pin-card-perks li::before{content:'+ ';color:var(--green);font-weight:700}
+.pin-card-btn{background:var(--ink);color:#fff;border:none;padding:9px 18px;border-radius:9px;font-weight:700;font-size:.8rem;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;text-decoration:none;display:inline-block;text-align:center}
+.pin-card.pop .pin-card-btn{background:var(--accent)}
+.ibox{background:var(--white);border-radius:12px;padding:1rem;border:1px solid var(--border)}
+.ibox h4{font-weight:700;margin-bottom:.4rem;font-size:.87rem}
+.ibox p{font-size:.79rem;color:#555;line-height:1.85}
+.pcard{background:var(--white);border:1px solid var(--border);border-radius:13px;padding:1.25rem}
+.pghd{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;margin-bottom:1rem}
+.dealitem{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;margin-bottom:.75rem}
+.pnote{background:#EEF0FF;border-radius:8px;padding:.6rem .8rem;font-size:.74rem;color:#333;display:flex;gap:.35rem;margin-bottom:.85rem}
+.ov{display:none;position:fixed;inset:0;background:rgba(10,10,15,.72);z-index:999;align-items:center;justify-content:center}
+.ov.on{display:flex}
+.modal{background:var(--white);border-radius:17px;width:92%;max-width:500px;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.mhd{padding:1.25rem 1.35rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.mhdt{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800}
+.mclose{background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--muted);line-height:1;padding:0}
+.mbody{padding:1.25rem 1.35rem}
+.mfoot{padding:.8rem 1.35rem;border-top:1px solid var(--border);display:flex;gap:.6rem;justify-content:flex-end}
+.mfg{margin-bottom:.85rem}
+.mfg label{font-size:.76rem;font-weight:600;display:block;margin-bottom:.27rem}
+.mfg input,.mfg textarea,.mfg select{width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:8px;font-family:'Inter',sans-serif;font-size:16px;background:var(--bg);color:var(--ink);outline:none}
+.mfg textarea{resize:vertical;min-height:70px}
+.mfgr{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.bcan{background:none;border:1.5px solid var(--border);color:#555;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.83rem;font-family:'Inter',sans-serif}
+.bconf{background:var(--accent);color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:700;font-size:.83rem;font-family:'Inter',sans-serif}
+.pix-box{background:linear-gradient(135deg,#f0fff4,#e6f7ee);border:2px solid var(--green);border-radius:14px;padding:1.25rem;text-align:center;margin-bottom:1rem}
+.pix-valor{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;color:var(--green);margin:.35rem 0}
+.toast{position:fixed;bottom:1.25rem;right:1.25rem;z-index:9999;background:var(--ink);color:#fff;padding:10px 15px;border-radius:10px;font-size:.81rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .3s;max-width:280px}
+.toast.on{opacity:1}
+.toast.ok{background:var(--green)}.toast.err{background:#D32F2F}
+.loading{display:flex;align-items:center;justify-content:center;padding:2rem;color:var(--muted);font-size:.85rem;gap:.5rem}
+.spin{display:inline-block;animation:spin .8s linear infinite}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media(max-width:640px){.ntab span{display:none}.alogo2{display:none}.cpill{display:none}.mfgr{grid-template-columns:1fr}.fg2{grid-template-columns:1fr}.pin-card{flex-direction:column;align-items:flex-start}.anav{padding:0 .5rem;gap:.2rem}}
+</style>
+</head>
+<body>
+
+<div id="s-land" class="screen active">
+  <nav class="nav">
+    <div class="logo">Nexo<b>B2B</b></div>
+    <div style="display:flex;gap:.5rem">
+      <button class="btn-ghost" onclick="goAuth('login')">Entrar</button>
+      <button class="btn-primary" onclick="goAuth('register')">Criar conta grátis</button>
+    </div>
+  </nav>
+  <div class="hero">
+    <div class="eyebrow">A plataforma B2B que conecta empresas</div>
+    <h1>Publique sua demanda.<br><span>O match acontece aqui.</span></h1>
+    <p>Qualquer empresa pode publicar demandas e se conectar. Negócio fechado direto pelo chat com foto, documento e segurança total.</p>
+    <div class="hero-btns">
+      <button class="btn-hero" onclick="goAuth('register')">Começar agora — grátis</button>
+      <button class="btn-hero2" onclick="goAuth('login')">Já tenho conta</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div><div class="stat-n">Seguro</div><div class="stat-l">100% seguro e anônimo</div></div>
+    <div><div class="stat-n">Gratis</div><div class="stat-l">Publicar demandas</div></div>
+    <div><div class="stat-n">R$ 1,99</div><div class="stat-l">Por match realizado</div></div>
+    <div><div class="stat-n">0%</div><div class="stat-l">Comissão sobre negócios</div></div>
+  </div>
+  <div class="lsec-bg"><div class="lsec">
+    <div class="sec-eye">Como funciona</div>
+    <div class="sec-t">Do match ao negócio em minutos</div>
+    <div class="sec-s">Simples, seguro e sem comissão sobre seus lucros.</div>
+    <div class="g4">
+      <div class="step"><div class="step-n">01</div><div class="step-t">Publique sua demanda</div><div class="step-d">Grátis e visível para todos os fornecedores.</div></div>
+      <div class="step"><div class="step-n">02</div><div class="step-t">Match acontece</div><div class="step-d">Fornecedor se conecta por R$ 1,99. Chat libera.</div></div>
+      <div class="step"><div class="step-n">03</div><div class="step-t">Negocie com foto e doc</div><div class="step-d">Chat protegido com envio de fotos e PDFs.</div></div>
+      <div class="step"><div class="step-n">04</div><div class="step-t">Feche direto — sem taxa</div><div class="step-d">Contatos liberados. Fechem sem comissão nenhuma.</div></div>
+    </div>
+  </div></div>
+  <div class="lsec">
+    <div class="sec-eye">Diferenciais</div>
+    <div class="sec-t" id="sec-diferenciais">Por que o NexoB2B é diferente?</div>
+    <div class="g2">
+      <div class="feat"><div class="feat-i" style="color:var(--accent);background:#fff0ec">R$</div><div><div class="feat-t">Match por R$ 1,99</div><div class="feat-d">Só paga quando quer negociar. Sem mensalidade.</div></div></div>
+      <div class="feat"><div class="feat-i" style="color:var(--blue);background:#eef0ff">i</div><div><div class="feat-t">Anonimato total</div><div class="feat-d">Identidade revelada só após fechar o negócio.</div></div></div>
+      <div class="feat"><div class="feat-i" style="color:var(--green);background:#e8f5e9">IMG</div><div><div class="feat-t">Foto e PDF no chat</div><div class="feat-d">Envie catálogos e propostas direto na conversa.</div></div></div>
+      <div class="feat"><div class="feat-i" style="color:var(--gold);background:#fff8e1">TOP</div><div><div class="feat-t">Destaque turbinado</div><div class="feat-d">Apareça no topo do feed com mais chance de match.</div></div></div>
+      <div class="feat"><div class="feat-i" style="color:var(--accent);background:#fff0ec">PRO</div><div><div class="feat-t">Premium R$ 30/mes</div><div class="feat-d">Selo verificado, estatísticas e mais alcance.</div></div></div>
+      <div class="feat"><div class="feat-i" style="color:#555;background:#f5f5f5">OFF</div><div><div class="feat-t">Contato externo bloqueado</div><div class="feat-d">WhatsApp bloqueado até fechar. Zero golpe.</div></div></div>
+    </div>
+  </div>
+  <div class="lfoot"><strong>NexoB2B</strong> - Conecte. Negocie. Feche. · 2026<br>Plataforma 100% brasileira · LGPD</div>
+</div>
+
+<div id="s-auth" class="screen">
+  <nav class="nav">
+    <div class="logo">Nexo<b>B2B</b></div>
+    <button class="btn-ghost" onclick="goLand()">Voltar</button>
+  </nav>
+  <div class="auth-wrap">
+    <div class="acard">
+      <div class="acard-hd"><div class="alogo">Nexo<b>B2B</b></div><div class="asub2">Conecte sua empresa ao mercado B2B</div></div>
+      <div class="atabs">
+        <div class="atab on" id="atab-l" onclick="authTab('login')">Entrar</div>
+        <div class="atab" id="atab-r" onclick="authTab('register')">Criar conta</div>
+      </div>
+      <div class="abody">
+        <div class="auth-err" id="auth-err"></div>
+        <div class="aform on" id="af-login">
+          <div class="fg"><label>E-mail</label><input type="email" id="li-email" placeholder="empresa@exemplo.com.br"></div>
+          <div class="fg"><label>Senha</label><input type="password" id="li-pass" placeholder="Min. 6 caracteres"></div>
+          <button class="asumbit" id="btn-login" onclick="doLogin()">Entrar na plataforma</button>
+          <div class="anote">Não tem conta? <span style="color:var(--blue);cursor:pointer" onclick="authTab('register')">Criar agora</span></div>
+        </div>
+        <div class="aform" id="af-register">
+          <div style="font-size:.78rem;font-weight:700;margin-bottom:.5rem">Tipo de conta</div>
+          <div class="roles">
+            <div class="role on" id="r-buyer" onclick="selRole('buyer')"><div class="role-t">Comprador</div><div class="role-s">Publico e me conecto</div></div>
+            <div class="role" id="r-seller" onclick="selRole('seller')"><div class="role-t">Fornecedor</div><div class="role-s">Me conecto e publico</div></div>
+          </div>
+          <div class="fg2">
+            <div class="fg"><label>Nome completo</label><input type="text" id="ri-name" placeholder="Joao Silva"></div>
+            <div class="fg"><label>Empresa</label><input type="text" id="ri-company" placeholder="Minha Empresa"></div>
+          </div>
+          <div class="fg2">
+            <div class="fg"><label>CNPJ</label><input type="text" id="ri-cnpj" placeholder="00.000.000/0001-00"></div>
+            <div class="fg"><label>Segmento</label><select id="ri-seg"><option>Tecnologia</option><option>Logistica</option><option>Industria</option><option>Marketing</option><option>Servicos</option></select></div>
+          </div>
+          <div class="fg"><label>E-mail</label><input type="email" id="ri-email" placeholder="joao@empresa.com.br"></div>
+          <div class="fg"><label>Senha</label><input type="password" id="ri-pass" placeholder="Min. 6 caracteres"></div>
+          <button class="asumbit" id="btn-register" onclick="doRegister()">Criar conta e entrar</button>
+          <div class="anote">Ao criar conta voce aceita nossos Termos de uso</div>
+        </div>
+      </div>
+      <div class="aback" onclick="goLand()">Voltar para o início</div>
+    </div>
+  </div>
+</div>
+
+<div id="s-app" class="screen">
+  <nav class="anav">
+    <div class="alogo2">Nexo<b>B2B</b></div>
+    <div class="ntabs">
+      <button class="ntab on" id="tab-feed" onclick="switchView('feed')">Feed</button>
+      <button class="ntab" id="tab-chat" onclick="switchView('chat')">Chat</button>
+      <button class="ntab" id="tab-credits" onclick="switchView('credits')">Premium</button>
+      <button class="ntab" id="tab-profile" onclick="switchView('profile')">Perfil</button>
+      <button class="ntab" id="tab-deals" onclick="switchView('deals')">Negócios</button>
+    </div>
+    <div class="nav-r">
+      <div class="cpill" onclick="switchView('credits')">Premium</div>
+      <button class="nbtn" onclick="openMod('m-post')">+ Demanda</button>
+      <button class="sair-btn" onclick="doLogout()">Sair</button>
+    </div>
+  </nav>
+  <div class="app-content">
+    <div class="view on" id="v-feed">
+      <div class="feed-top">
+        <div><div class="feed-t">Demandas <span>Abertas</span></div><div class="feed-s">Match por R$ 1,99 - Chat com foto e PDF</div></div>
+        <button class="nbtn" onclick="openMod('m-post')">Nova Demanda</button>
+      </div>
+      <input type="text" class="search-bar" id="search-inp" placeholder="Buscar demandas..." oninput="searchFeed(this.value)">
+      <div class="chips" id="chips">
+        <div class="chip on" onclick="filterFeed(this,'')">Todos</div>
+        <div class="chip" onclick="filterFeed(this,'tecnologia')">Tecnologia</div>
+        <div class="chip" onclick="filterFeed(this,'logistica')">Logistica</div>
+        <div class="chip" onclick="filterFeed(this,'marketing')">Marketing</div>
+        <div class="chip" onclick="filterFeed(this,'industria')">Industria</div>
+        <div class="chip" onclick="filterFeed(this,'servicos')">Servicos</div>
+      </div>
+      <div id="cards"></div>
+    </div>
+    <div class="view" id="v-chat">
+      <div class="chat-wrap">
+        <div class="chat-lista" id="chat-lista-view">
+          <div class="chat-lista-hd">
+            <div class="chat-lista-t">Negociações <span id="chat-count" style="font-size:.78rem;color:var(--muted);font-weight:400">0 ativas</span></div>
+          </div>
+          <div id="chat-list"></div>
+        </div>
+        <div class="chat-janela" id="chat-janela-view">
+          <div id="chat-win" style="display:flex;flex-direction:column;height:100%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="view" id="v-credits">
+      <div style="max-width:680px">
+        <div class="cr-hero"><h2>NexoB2B Premium</h2><p>Tudo grátis na plataforma. O Premium turbina sua presença e gera mais matches.</p></div>
+        <div class="sechd">Plano Premium</div>
+        <div style="background:var(--white);border:2px solid var(--accent);border-radius:16px;padding:1.6rem 1.4rem;position:relative;margin-bottom:1.5rem">
+          <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:.67rem;font-weight:700;padding:3px 14px;border-radius:10px;white-space:nowrap">MAIS VANTAGENS</div>
+          <div style="text-align:center;margin-bottom:1rem">
+            <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem">NexoB2B Premium</div>
+            <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:2.2rem;color:var(--blue);margin-top:.3rem">R$ 30<span style="font-size:.9rem;font-weight:400;color:var(--muted)">/mes</span></div>
+          </div>
+          <ul style="list-style:none;font-size:.85rem;line-height:2;color:#444">
+            <li>+ Selo Verificado azul no seu perfil</li>
+            <li>+ Estatisticas de quem viu suas demandas</li>
+            <li>+ Suas demandas aparecem antes no feed</li>
+            <li>+ Veja quem visitou seu perfil</li>
+            <li>+ Alcance maior para fornecedores</li>
+            <li>+ Suporte prioritario</li>
+          </ul>
+          <a href="https://mpago.la/28Fr9iZ" target="_blank" style="text-decoration:none">
+            <button style="width:100%;background:var(--accent);color:#fff;border:none;padding:12px;border-radius:10px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;font-size:.92rem;margin-top:.75rem">Assinar Premium · R$ 30/mês</button>
+          </a>
+        </div>
+        <div class="sechd">Post em Destaque — Mais Chance de Match</div>
+        <div class="pin-cards">
+          <div class="pin-card">
+            <div><div class="pin-card-title">Destaque Rápido — 1 hora</div><div class="pin-card-price">R$ 5<span>/hora</span></div><ul class="pin-card-perks"><li>Topo do feed por 1 hora</li><li>Borda dourada</li><li>Contador regressivo</li></ul></div>
+            <a href="https://mpago.la/11sh8JL" target="_blank" class="pin-card-btn">Destacar por R$ 5</a>
+          </div>
+          <div class="pin-card pop">
+            <div class="pin-card-badge">Popular — Melhor custo-benefício</div>
+            <div><div class="pin-card-title">Destaque Turbo — 6 horas</div><div class="pin-card-price">R$ 15<span>/6h</span></div><ul class="pin-card-perks"><li>Topo do feed por 6 horas</li><li>Atinge fornecedores de manhã e tarde</li><li>Muito mais matches</li></ul></div>
+            <a href="https://mpago.la/2i6Dkg8" target="_blank" class="pin-card-btn" style="background:var(--accent)">Destacar por R$ 15</a>
+          </div>
+          <div class="pin-card">
+            <div><div class="pin-card-title">Destaque Total — 24 horas</div><div class="pin-card-price">R$ 40<span>/dia</span></div><ul class="pin-card-perks"><li>Topo do feed por 24 horas</li><li>Máxima exposição</li><li>Ideal para demandas urgentes</li></ul></div>
+            <a href="https://mpago.la/1ao5iH9" target="_blank" class="pin-card-btn">Destacar por R$ 40</a>
+          </div>
+        </div>
+        <div class="ibox"><h4>Resumo do NexoB2B</h4><p>
+          <strong>Publicar demanda:</strong> gratis<br>
+          <strong>Match:</strong> R$ 1,99 via Mercado Pago<br>
+          <strong>Chat com foto e PDF:</strong> gratis apos o match<br>
+          <strong>Post em destaque:</strong> R$ 5 / R$ 15 / R$ 40<br>
+          <strong>Premium:</strong> R$ 30/mes<br><br>
+          <span style="color:var(--green);font-weight:700">Zero comissão sobre negócios. Fechem direto!</span>
+        </p></div>
+      </div>
+    </div>
+    <div class="view" id="v-profile">
+      <div style="max-width:560px">
+        <div class="pghd">Meu Perfil</div>
+        <div id="premium-visitors-lock" style="background:var(--white);border:1.5px solid var(--border);border-radius:13px;padding:1rem 1.1rem;margin-bottom:1rem;text-align:center">
+          <div style="font-weight:700;font-size:.88rem;margin-bottom:.25rem">Recurso Premium</div>
+          <div style="font-size:.78rem;color:var(--muted);margin-bottom:.75rem">Veja quem visitou seu perfil com o plano Premium</div>
+          <a href="https://mpago.la/28Fr9iZ" target="_blank" style="text-decoration:none"><button style="background:var(--accent);color:#fff;border:none;padding:8px 18px;border-radius:8px;font-weight:700;font-size:.8rem;cursor:pointer;font-family:'Inter',sans-serif">Assinar Premium</button></a>
+        </div>
+        <div class="pcard">
+          <div class="mfg"><label>Nome</label><input type="text" id="prof-name"></div>
+          <div class="mfg"><label>Empresa</label><input type="text" id="prof-company"></div>
+          <div class="mfg"><label>CNPJ</label><input type="text" id="prof-cnpj"></div>
+          <div class="mfg"><label>Segmento</label><input type="text" id="prof-seg"></div>
+          <div class="mfg"><label>Tipo de conta</label><input type="text" id="prof-role" readonly style="color:var(--muted)"></div>
+          <div class="pnote"><span style="font-weight:700">!</span><span>WhatsApp e telefone liberados somente apos fechar negocio.</span></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:.75rem;gap:.5rem">
+            <button class="bcan" onclick="doLogout()">Sair da conta</button>
+            <button class="bconf" onclick="saveProfile()">Salvar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="view" id="v-deals">
+      <div class="pghd">Negócios Fechados</div>
+      <div id="deals-list" style="max-width:640px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="m-post">
+  <div class="modal">
+    <div class="mhd"><div class="mhdt">Publicar Nova Demanda</div><button class="mclose" onclick="closeMod('m-post')">x</button></div>
+    <div class="mbody">
+      <div class="pnote"><span style="font-weight:700;color:var(--blue)">!</span><span>Protecao ativa: telefone e WhatsApp bloqueados automaticamente. Publicar e gratis!</span></div>
+      <div class="mfg"><label>Título *</label><input type="text" id="p-title" placeholder="Ex: Preciso de 1.000 caixas de papelao"></div>
+      <div class="mfgr">
+        <div class="mfg"><label>Categoria</label><select id="p-cat"><option value="tecnologia">Tecnologia</option><option value="logistica">Logistica</option><option value="marketing">Marketing</option><option value="industria">Industria</option><option value="servicos">Servicos</option></select></div>
+        <div class="mfg"><label>Urgencia</label><select id="p-urg"><option value="">Normal</option><option value="urgente">Urgente</option></select></div>
+      </div>
+      <div class="mfg"><label>Descrição *</label><textarea id="p-desc" placeholder="Descreva sua necessidade."></textarea></div>
+      <div class="mfgr">
+        <div class="mfg"><label>Quantidade</label><input type="text" id="p-qty" placeholder="Ex: 500 unidades"></div>
+        <div class="mfg"><label>Orçamento</label><input type="text" id="p-budget" placeholder="Ex: R$ 5.000"></div>
+      </div>
+      <div class="mfg"><label>Prazo</label><input type="text" id="p-deadline" placeholder="Ex: 15/07/2026"></div>
+    </div>
+    <div class="mfoot"><button class="bcan" onclick="closeMod('m-post')">Cancelar</button><button class="bconf" onclick="submitPost()">Publicar</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-conn">
+  <div class="modal">
+    <div class="mhd"><div class="mhdt">Match por Pix — R$ 1,99</div><button class="mclose" onclick="closeMod('m-conn')">x</button></div>
+    <div class="mbody">
+      <p style="font-size:.83rem;color:#555;margin-bottom:1rem">Para garantir negociacoes serias, o match custa <strong>R$ 1,99</strong>. Apos o pagamento o chat e liberado.</p>
+      <div class="pix-box">
+        <div style="font-size:.78rem;color:#2d7a4f;font-weight:600">Valor do match</div>
+        <div class="pix-valor">R$ 1,99</div>
+        <div style="font-size:.75rem;color:#555;margin-bottom:.75rem">Pagamento via Mercado Pago</div>
+        <a href="https://mpago.la/11w5VYX" target="_blank" style="text-decoration:none;display:block">
+          <button style="width:100%;background:#009EE3;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:700;font-size:.92rem;cursor:pointer;font-family:'Inter',sans-serif">Pagar R$ 1,99 no Mercado Pago</button>
+        </a>
+      </div>
+      <div style="background:#fff8e8;border:1px solid #ffd580;border-radius:10px;padding:.85rem;font-size:.78rem;color:#7a5800;margin-bottom:.85rem">
+        Apos pagar: volte aqui e clique em "Já paguei — Liberar Chat".
+      </div>
+      <div class="pnote" style="margin-bottom:0"><span style="font-weight:700;color:var(--blue)">i</span><span>No chat voce vera nome, CNPJ e segmento da empresa. Contato direto so apos fechar.</span></div>
+    </div>
+    <div class="mfoot"><button class="bcan" onclick="closeMod('m-conn')">Cancelar</button><button class="bconf" onclick="doMatch()">Já paguei — Liberar Chat</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-deal">
+  <div class="modal">
+    <div class="mhd"><div class="mhdt">Fechar Negócio</div><button class="mclose" onclick="closeMod('m-deal')">x</button></div>
+    <div class="mbody">
+      <div style="background:#E8F5E9;border-radius:10px;padding:.9rem 1rem;font-size:.79rem;color:#1a7d4f;margin-bottom:.9rem;line-height:1.7">
+        <strong>Fechamento seguro e SEM comissao!</strong><br>
+        Ao confirmar, a plataforma libera os dados completos das duas empresas. Fechem o negocio entre voces sem taxa nenhuma.
+      </div>
+    </div>
+    <div class="mfoot"><button class="bcan" onclick="closeMod('m-deal')">Cancelar</button><button class="bconf" onclick="doDeal()">Confirmar e Liberar Contatos</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-img" style="z-index:9998">
+  <div style="position:relative;max-width:90vw">
+    <img id="img-preview" style="max-width:90vw;max-height:85vh;border-radius:12px;display:block">
+    <button onclick="closeMod('m-img')" style="position:absolute;top:-14px;right:-14px;background:var(--ink);color:#fff;border:none;border-radius:50%;width:32px;height:32px;font-size:1.1rem;cursor:pointer">x</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="file-input" accept="image/*,application/pdf" style="display:none" onchange="sendFile(this)">
+
+<script>
+var SB='https://bxizegpkbbopmfhugxfs.supabase.co';
+var SK='sb_publishable_XgvPAggWXT2mQt74f4BURg_BHHMNNiU';
+var tok=localStorage.getItem('nexo_tok')||'';
+var uid=localStorage.getItem('nexo_uid')||'';
+var me=null,myProf=null,curChat=null,connDem=null,curFilt='';
+
+function hdr(){return{'apikey':SK,'Authorization':'Bearer '+(tok||SK),'Content-Type':'application/json'}}
+function get(t,q){return fetch(SB+'/rest/v1/'+t+'?'+(q||''),{headers:hdr()}).then(function(r){return r.json()})}
+function post(t,d){return fetch(SB+'/rest/v1/'+t,{method:'POST',headers:Object.assign({},hdr(),{'Prefer':'return=minimal'}),body:JSON.stringify(d)}).then(function(r){if(r.status>=400)return r.json().then(function(e){return{error:e}});return{}})}
+function patch(t,d,f){return fetch(SB+'/rest/v1/'+t+'?'+f,{method:'PATCH',headers:hdr(),body:JSON.stringify(d)}).then(function(r){return r.ok?{}:r.json().then(function(e){return{error:e}})})}
+function auth(p,d){return fetch(SB+'/auth/v1/'+p,{method:'POST',headers:{'apikey':SK,'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()})}
+
+function $(i){return document.getElementById(i)}
+function toast(m,t){var el=$('toast');el.textContent=m;el.className='toast on'+(t?' '+t:'');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},3500)}
+function openMod(i){$(i).classList.add('on')}
+function closeMod(i){$(i).classList.remove('on')}
+function goLand(){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});$('s-land').classList.add('active')}
+function goAuth(tab){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});$('s-auth').classList.add('active');authTab(tab)}
+function goApp(){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});$('s-app').classList.add('active');switchView('feed')}
+function timeAgo(ts){var d=(Date.now()-new Date(ts))/1000;if(d<60)return'agora';if(d<3600)return Math.floor(d/60)+'min';if(d<86400)return Math.floor(d/3600)+'h';return Math.floor(d/86400)+'d'}
+function fmtT(ms){if(ms<=0)return'00:00:00';var h=Math.floor(ms/3600000),m=Math.floor((ms%3600000)/60000),s=Math.floor((ms%60000)/1000);return('0'+h).slice(-2)+':'+('0'+m).slice(-2)+':'+('0'+s).slice(-2)}
+
+function authTab(tab){
+  $('atab-l').classList.toggle('on',tab==='login');
+  $('atab-r').classList.toggle('on',tab==='register');
+  $('af-login').classList.toggle('on',tab==='login');
+  $('af-register').classList.toggle('on',tab==='register');
+  $('auth-err').style.display='none';
+}
+
+function selRole(r){
+  $('r-buyer').classList.toggle('on',r==='buyer');
+  $('r-seller').classList.toggle('on',r==='seller');
+}
+
+function switchView(name){
+  ['feed','chat','credits','profile','deals'].forEach(function(v){
+    $('v-'+v).classList.toggle('on',v===name);
+    $('tab-'+v).classList.toggle('on',v===name);
+  });
+  if(name==='feed')renderFeed();
+  if(name==='chat')renderChatList();
+  if(name==='profile')loadProfile();
+  if(name==='deals')renderDeals();
+}
+
+function filterFeed(el,cat){
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});
+  el.classList.add('on');curFilt=cat;renderFeed();
+}
+
+function searchFeed(q){
+  q=q.toLowerCase();
+  document.querySelectorAll('.dcard').forEach(function(c){
+    c.style.display=!q||c.textContent.toLowerCase().includes(q)?'':'none';
+  });
+}
+
+var ptimers={};
+function renderFeed(){
+  var wrap=$('cards');
+  wrap.innerHTML='<div class="loading"><span class="spin">+</span> Carregando...</div>';
+  var p='order=pinned_until.desc.nullslast,created_at.desc&title=neq.[removida]';
+  if(curFilt)p+='&category=eq.'+curFilt;
+  get('demands',p).then(function(rows){
+    if(!rows||rows.error){wrap.innerHTML='<div class="empty-feed"><p>Erro ao carregar. Tente novamente.</p></div>';return}
+    if(!rows.length){wrap.innerHTML='<div class="empty-feed"><p>Nenhuma demanda ainda. Seja o primeiro a publicar!</p></div>';return}
+    wrap.innerHTML='';
+    for(var k in ptimers)clearInterval(ptimers[k]);ptimers={};
+    rows.forEach(function(d){
+      var pin=d.pinned_until&&new Date(d.pinned_until)>new Date();
+      var c=document.createElement('div');c.className='dcard'+(pin?' pinned':'');
+      var st=document.createElement('div');st.className='dcard-stripe';c.appendChild(st);
+      if(pin){
+        var bn=document.createElement('div');bn.className='pin-banner';
+        var bl=document.createElement('span');bl.textContent='DESTAQUE - mais chance de match';
+        var bt=document.createElement('span');bt.className='ptimer';bt.id='pt-'+d.id;bt.textContent=fmtT(new Date(d.pinned_until)-new Date());
+        bn.appendChild(bl);bn.appendChild(bt);c.appendChild(bn);
+        ptimers[d.id]=setInterval(function(id,pu){return function(){var el=$('pt-'+id),r=new Date(pu)-new Date();if(!el||r<=0){clearInterval(ptimers[id]);renderFeed();return}el.textContent=fmtT(r)}}(d.id,d.pinned_until),1000);
+      }
+      var meta=document.createElement('div');meta.className='cmeta';
+      var ct=document.createElement('span');ct.className='ctag';ct.textContent=d.category||'Geral';meta.appendChild(ct);
+      if(d.urgency){var ut=document.createElement('span');ut.className='utag';ut.textContent='URGENTE';meta.appendChild(ut)}
+      var tt=document.createElement('span');tt.className='ttag';tt.textContent=timeAgo(d.created_at);meta.appendChild(tt);
+      c.appendChild(meta);
+      var tl=document.createElement('div');tl.className='ctitle';tl.textContent=d.title;c.appendChild(tl);
+      var dc=document.createElement('div');dc.className='cdesc';dc.textContent=d.description;c.appendChild(dc);
+      var sp=document.createElement('div');sp.className='cspecs';
+      [['Volume:',d.quantity],['Orçamento:',d.budget?(String(d.budget).match(/^R/)?d.budget:'R$ '+d.budget):null],['Prazo:',d.deadline]].forEach(function(s){
+        if(!s[1])return;var x=document.createElement('div');x.className='cspec';x.innerHTML='<strong>'+s[0]+'</strong> '+s[1];sp.appendChild(x);
+      });
+      c.appendChild(sp);
+      var ft=document.createElement('div');ft.className='cfoot';
+      var by=document.createElement('div');by.className='buyer';
+      var av=document.createElement('div');av.className='bav';av.textContent='??';
+      var bi=document.createElement('div');
+      var bn2=document.createElement('div');bn2.className='bname';bn2.textContent='Carregando...';
+      var bs=document.createElement('div');bs.className='bsub';bs.textContent=(d.sector||'Empresa')+' - Comprador';
+      bi.appendChild(bn2);bi.appendChild(bs);
+      var vb=document.createElement('span');vb.className='vbadge';vb.textContent='Verificado';
+      by.appendChild(av);by.appendChild(bi);by.appendChild(vb);ft.appendChild(by);
+      (function(card,uid2){get('profiles','id=eq.'+uid2+'&select=company,cnpj').then(function(p){var n=p&&p[0]&&p[0].company?p[0].company:'Empresa';var cnpj=p&&p[0]&&p[0].cnpj?p[0].cnpj:'';card.querySelector('.bav').textContent=n.substring(0,2).toUpperCase();card.querySelector('.bname').textContent=n;card.querySelector('.bsub').textContent=(cnpj?'CNPJ: '+cnpj+' · ':'')+' Comprador'})})(c,d.user_id);
+      var ac=document.createElement('div');ac.className='cacts';
+      var isOwn=me&&d.user_id===me.id;
+      if(!isOwn){
+        var cb=document.createElement('button');cb.className='conbtn';cb.textContent='Match - R$ 1,99';
+        (function(dem){cb.onclick=function(){connDem=dem.id;openMod('m-conn')}})(d);
+        ac.appendChild(cb);
+      }else{
+        var ob=document.createElement('span');ob.style.cssText='font-size:.71rem;color:var(--muted);padding:5px';ob.textContent='Sua demanda';ac.appendChild(ob);
+        var db=document.createElement('button');db.className='delbtn';db.textContent='Apagar';
+        (function(id,card){db.onclick=function(){if(confirm('Apagar esta demanda?')){patch('demands',{title:'[removida]'},'id=eq.'+id).then(function(){card.style.display='none';toast('Demanda apagada!','ok')})}}})(d.id,c);
+        ac.appendChild(db);
+      }
+      ft.appendChild(ac);c.appendChild(ft);wrap.appendChild(c);
+    });
+  });
+}
+
+function renderChatList(){var tb=document.getElementById('tab-chat');if(tb){var bd=tb.querySelector('.badge');if(bd)bd.remove();};
+  $('chat-lista-view').style.display='block';
+  $('chat-janela-view').style.display='none';
+  curChat=null;
+  var list=$('chat-list');
+  list.innerHTML='<div class="loading"><span class="spin">+</span></div>';
+  get('connections','supplier_id=eq.'+me.id+'&order=created_at.desc').then(function(myC){
+    get('demands','user_id=eq.'+me.id+'&select=id').then(function(myD){
+      var myIds=myD&&!myD.error?myD.map(function(d){return d.id}):[];
+      get('connections','order=created_at.desc').then(function(all){
+        var rel=myC&&!myC.error?myC.slice():[];
+        if(all&&!all.error)all.forEach(function(c){if(myIds.indexOf(c.demand_id)>=0&&!rel.find(function(r){return r.id===c.id}))rel.push(c)});
+        if(!rel.length){list.innerHTML='<div style="padding:1rem;font-size:.8rem;color:var(--muted);text-align:center">Nenhum match ainda.</div>';$('chat-count').textContent='0 ativas';return}
+        get('demands','select=id,title').then(function(allD){
+          var dm={};if(allD&&!allD.error)allD.forEach(function(d){dm[d.id]=d});
+          $('chat-count').textContent=rel.length+' ativas';list.innerHTML='';
+          rel.forEach(function(conn){
+            var dem=dm[conn.demand_id]||{title:'Demanda'};conn._t=dem.title;
+            var el=document.createElement('div');el.className='ci';
+            el.innerHTML='<div class="ci-av" style="background:linear-gradient(135deg,#1A1AFF,#00B87C)">'+dem.title.substring(0,2).toUpperCase()+'</div><div class="ci-info"><div class="ci-name">'+dem.title.substring(0,30)+'</div><div class="ci-prev">Ver mensagens</div></div>';
+            (function(cn){el.onclick=function(){openChat(cn)}})(conn);
+            list.appendChild(el);
+          });
+        });
+      });
+    });
+  });
+}
+
+function openChat(conn){
+  curChat=conn.id;
+  if(window._poll)clearInterval(window._poll);
+  $('chat-lista-view').style.display='none';
+  $('chat-janela-view').style.display='flex';
+  var win=$('chat-win');win.innerHTML='';
+  var ttl=conn._t||'Demanda';
+  var top=document.createElement('div');top.className='chat-top';
+  top.innerHTML='<div class="ct-l"><button class="back-btn" onclick="renderChatList()">&#8592;</button><div class="ct-av" style="background:linear-gradient(135deg,#1A1AFF,#00B87C)">NX</div><div><div class="ct-name">'+ttl.substring(0,25)+'</div><div class="ct-sub" id="ct-co">Carregando...</div></div></div><button class="dealb" onclick="openMod(\'m-deal\')">Fechar Negócio</button>';
+  win.appendChild(top);
+  get('connections','id=eq.'+conn.id+'&select=supplier_id,demand_id').then(function(cn){
+    if(cn&&cn[0]){var oth=cn[0].supplier_id===me.id?null:cn[0].supplier_id;if(!oth)get('demands','id=eq.'+cn[0].demand_id+'&select=user_id').then(function(dm){if(dm&&dm[0])loadCoInfo(dm[0].user_id)});else loadCoInfo(oth)}
+  });
+  var msgs=document.createElement('div');msgs.className='msgs';msgs.id='msgs';
+  var sys=document.createElement('div');sys.className='sysmsg';sys.textContent='Chat protegido - contatos externos bloqueados';
+  msgs.appendChild(sys);win.appendChild(msgs);
+  var inp=document.createElement('div');inp.className='chat-inp';
+  inp.innerHTML='<div class="inprow"><button class="attbtn" title="Foto ou PDF" onclick="document.getElementById(\'file-input\').click()">&#128247;</button><textarea class="msginp" id="msginp" placeholder="Digite sua mensagem..." rows="1"></textarea><button class="sendb" onclick="sendMsg()">&#9658;</button></div>';
+  win.appendChild(inp);
+  $('msginp').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}});
+  loadMsgs(conn.id,msgs);
+  window._poll=setInterval(function(){
+    var c=$('msgs');if(!c)return;
+    get('messages','connection_id=eq.'+conn.id+'&order=created_at.asc').then(function(rows){
+      if(!rows||rows.error)return;
+      var ex=c.querySelectorAll('.msg').length;
+      if(rows.length>ex){
+        c.innerHTML='';var s=document.createElement('div');s.className='sysmsg';s.textContent='Chat protegido - contatos externos bloqueados';c.appendChild(s);
+        rows.forEach(function(m){appendMsg(m,c)});if(ex>0){
+  // Verificar se a ultima mensagem e de outra pessoa
+  var lastMsg=rows[rows.length-1];
+  if(lastMsg&&lastMsg.user_id!==me.id){
+    // Badge vermelho
+    var tb=document.getElementById('tab-chat');
+    if(tb&&!tb.classList.contains('on')){
+      var bd=tb.querySelector('.badge');
+      if(!bd){bd=document.createElement('span');bd.className='badge';bd.textContent='1';tb.appendChild(bd)}
+      else{bd.textContent=parseInt(bd.textContent||0)+1}
+    }
+    // Som de mensagem
+    try{
+      var ctx=new(window.AudioContext||window.webkitAudioContext)();
+      var o=ctx.createOscillator();var g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);
+      o.frequency.setValueAtTime(880,ctx.currentTime);
+      o.frequency.setValueAtTime(1100,ctx.currentTime+0.1);
+      g.gain.setValueAtTime(0.3,ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.35);
+      o.start(ctx.currentTime);o.stop(ctx.currentTime+0.35);
+    }catch(e){}
+  }
+}
+        if(ex>0){try{var ctx=new(window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator();var g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.setValueAtTime(0.3,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.3);o.start();o.stop(ctx.currentTime+0.3)}catch(e){}}
+      }
+    });
+  },3000);
+}
+
+function loadCoInfo(uid2){get('profiles','id=eq.'+uid2+'&select=company,cnpj,segment').then(function(p){var el=$('ct-co');if(!el)return;el.textContent=p&&p[0]?p[0].company+' - CNPJ '+p[0].cnpj:'Negociacao ativa'})}
+function loadMsgs(cid,cont){get('messages','connection_id=eq.'+cid+'&order=created_at.asc').then(function(rows){if(rows&&!rows.error)rows.forEach(function(m){appendMsg(m,cont)});cont.scrollTop=cont.scrollHeight})}
+function appendMsg(m,cont){
+  var isMe=m.user_id===me.id;
+  var div=document.createElement('div');div.className='msg '+(isMe?'me':'them');
+  if(m.content&&m.content.indexOf('[IMG]')===0){
+    var url=m.content.replace('[IMG]','');var img=document.createElement('img');img.src=url;img.className='msg-img';img.onclick=function(){$('img-preview').src=url;openMod('m-img')};div.appendChild(img);
+  }else if(m.content&&m.content.indexOf('[PDF]')===0){
+    var parts=m.content.replace('[PDF]','').split('|');var a=document.createElement('a');a.href=parts[0];a.target='_blank';a.className='msg-pdf';a.textContent='Documento: '+(parts[1]||'arquivo.pdf');div.appendChild(a);
+  }else{
+    var b=document.createElement('div');b.className='mbub';b.textContent=m.content||'';div.appendChild(b);
+  }
+  var t=document.createElement('div');t.className='mtime';t.textContent=timeAgo(m.created_at);div.appendChild(t);
+  cont.appendChild(div);cont.scrollTop=cont.scrollHeight;
+}
+
+function sendMsg(){
+  var inp=$('msginp');if(!inp)return;
+  var txt=inp.value.trim();if(!txt)return;
+  var bl=/\d{2}[\s\-]?\d{4,5}[\s\-]?\d{4}|whatsapp|@gmail|@hotmail|\d{11}/i;
+  if(!dealClosed&&bl.test(txt)){toast('Dados de contato bloqueados até fechar negócio.','err');return}
+  inp.value='';
+  post('messages',{connection_id:curChat,user_id:me.id,content:txt}).then(function(res){
+    if(res.error){toast('Erro ao enviar.','err');return}
+    var msgs=$('msgs');var div=document.createElement('div');div.className='msg me';
+    var b=document.createElement('div');b.className='mbub';b.textContent=txt;
+    var t=document.createElement('div');t.className='mtime';t.textContent='agora';
+    div.appendChild(b);div.appendChild(t);msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;
+  });
+}
+
+function sendFile(input){
+  var file=input.files[0];if(!file||!curChat)return;
+  var isPdf=file.type==='application/pdf';
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    var data=ev.target.result;
+    var content=isPdf?('[PDF]'+data+'|'+file.name):'[IMG]'+data;
+    toast('Enviando...','');
+    post('messages',{connection_id:curChat,user_id:me.id,content:content}).then(function(res){
+      if(res.error){toast('Erro ao enviar arquivo.','err');return}
+      var msgs=$('msgs');if(!msgs)return;
+      appendMsg({user_id:me.id,content:content,created_at:new Date().toISOString()},msgs);
+      toast('Arquivo enviado!','ok');
+    });
+  };
+  reader.readAsDataURL(file);
+  input.value='';
+}
+
+function loadProfile(){
+  if(!myProf)return;
+  $('prof-name').value=myProf.name||'';
+  $('prof-company').value=myProf.company||'';
+  $('prof-cnpj').value=myProf.cnpj||'';
+  $('prof-seg').value=myProf.segment||'';
+  $('prof-role').value=myProf.role==='buyer'?'Comprador':'Fornecedor';
+  $('premium-visitors-lock').style.display=myProf.role==='premium'?'none':'block';
+}
+
+function saveProfile(){
+  if(!me)return;
+  patch('profiles',{name:$('prof-name').value,company:$('prof-company').value,cnpj:$('prof-cnpj').value,segment:$('prof-seg').value},'id=eq.'+me.id).then(function(){toast('Perfil salvo!','ok')});
+}
+
+function renderDeals(){
+  var wrap=$('deals-list');wrap.innerHTML='<div class="loading"><span class="spin">+</span></div>';
+  get('deals','supplier_id=eq.'+me.id).then(function(res){
+    if(!res||res.error||!res.length){wrap.innerHTML='<div class="empty-feed"><p>Nenhum negócio fechado ainda.</p></div>';return}
+    wrap.innerHTML='';
+    res.forEach(function(d){var el=document.createElement('div');el.className='dealitem';el.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700">Negocio #'+String(d.id).slice(-6)+'</div><span style="background:#E8F5E9;color:#2E7D32;font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:10px">Concluido</span></div><div style="font-size:.75rem;color:var(--muted);margin-top:.25rem">'+timeAgo(d.created_at)+'</div>';wrap.appendChild(el)});
+  });
+}
+
+function initApp(user){
+  me=user;
+  get('profiles','id=eq.'+user.id+'&limit=1').then(function(rows){
+    if(rows&&rows[0])myProf=rows[0];
+    goApp();
+  });
+}
+
+function doLogin(){
+  var email=$('li-email').value.trim(),pass=$('li-pass').value;
+  if(!email||!pass){toast('Preencha e-mail e senha.','err');return}
+  $('btn-login').textContent='Entrando...';$('btn-login').disabled=true;
+  auth('token?grant_type=password',{email:email,password:pass}).then(function(res){
+    $('btn-login').textContent='Entrar na plataforma';$('btn-login').disabled=false;
+    if(res.error||res.error_description){
+      var msg=res.error_description||res.error||'Erro ao entrar';
+      if(String(msg).toLowerCase().indexOf('invalid')>=0)msg='E-mail ou senha incorretos.';
+      $('auth-err').textContent=msg;$('auth-err').style.display='block';return;
+    }
+    tok=res.access_token;uid=res.user.id;
+    localStorage.setItem('nexo_tok',tok);localStorage.setItem('nexo_uid',uid);
+    initApp(res.user);
+  }).catch(function(){$('btn-login').textContent='Entrar na plataforma';$('btn-login').disabled=false;toast('Erro de conexao.','err')});
+}
+
+function doRegister(){
+  var email=$('ri-email').value.trim(),pass=$('ri-pass').value,name=$('ri-name').value.trim(),company=$('ri-company').value.trim(),cnpj=$('ri-cnpj').value.trim(),seg=$('ri-seg').value;
+  var role=$('r-buyer').classList.contains('on')?'buyer':'seller';
+  if(!email||!pass||!name||!company){toast('Preencha todos os campos.','err');return}
+  $('btn-register').textContent='Criando conta...';$('btn-register').disabled=true;
+  auth('signup',{email:email,password:pass}).then(function(res){
+    $('btn-register').textContent='Criar conta e entrar';$('btn-register').disabled=false;
+    if(res.error||res.error_description){
+      var msg=res.error_description||res.error||'Erro ao criar conta';
+      if(String(msg).toLowerCase().indexOf('already')>=0)msg='E-mail ja cadastrado. Clique em Entrar!';
+      $('auth-err').textContent=msg;$('auth-err').style.display='block';return;
+    }
+    tok=res.access_token;uid=res.user.id;
+    localStorage.setItem('nexo_tok',tok);localStorage.setItem('nexo_uid',uid);
+    post('profiles',{id:res.user.id,name:name,company:company,cnpj:cnpj,segment:seg,role:role,credits:0}).then(function(){
+      var ab=document.querySelector('.abody');
+      ab.innerHTML='<div style="text-align:center;padding:2rem 1rem"><div style="width:56px;height:56px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div style="font-family:Syne,sans-serif;font-weight:800;font-size:1.3rem;margin-bottom:.5rem">Conta criada!</div><div style="font-size:.88rem;color:var(--muted);margin-bottom:1.5rem">Bem-vindo ao NexoB2B, <strong>'+name.split(' ')[0]+'</strong>!<br>Entrando na plataforma...</div></div>';
+      setTimeout(function(){initApp(res.user)},2000);
+    });
+  }).catch(function(){$('btn-register').textContent='Criar conta e entrar';$('btn-register').disabled=false;toast('Erro de conexao.','err')});
+}
+
+function doLogout(){
+  if(!confirm('Deseja sair da conta?'))return;
+  auth('logout',{}).then(function(){});
+  tok='';uid='';localStorage.removeItem('nexo_tok');localStorage.removeItem('nexo_uid');
+  me=null;myProf=null;goLand();
+}
+
+function submitPost(){
+  var title=$('p-title').value.trim(),desc=$('p-desc').value.trim();
+  if(!title||!desc){toast('Preencha titulo e descricao.','err');return}
+  post('demands',{user_id:me.id,title:title,category:$('p-cat').value,description:desc,quantity:$('p-qty').value||null,budget:$('p-budget').value||null,deadline:$('p-deadline').value||null,urgency:$('p-urg').value||null,sector:myProf?myProf.segment:null,views:0,connects:0}).then(function(res){
+    if(res&&res.error){toast('Erro: '+(res.error.message||JSON.stringify(res.error)),'err');return}
+    closeMod('m-post');['p-title','p-desc','p-qty','p-budget','p-deadline'].forEach(function(id){$(id).value=''});
+    renderFeed();toast('Demanda publicada!','ok');
+  });
+}
+
+function doMatch(){
+  post('connections',{demand_id:connDem,supplier_id:me.id}).then(function(res){
+    if(res&&res.error){toast('Erro: '+(res.error.message||res.error.details||JSON.stringify(res.error)),'err');return}
+    closeMod('m-conn');toast('Match confirmado! Abrindo chat...','ok');setTimeout(function(){switchView('chat')},800);
+  });
+}
+
+var dealClosed=false;
+function doDeal(){
+  post('deals',{demand_id:curChat,supplier_id:me.id,value:1}).then(function(res){
+    if(res&&res.error){toast('Erro.','err');return}
+    closeMod('m-deal');dealClosed=true;toast('Negócio fechado! Contatos liberados.','ok');
+    var msgs=$('msgs');if(msgs){var div=document.createElement('div');div.className='sysmsg';div.style.cssText='background:#E8F5E9;border-color:#00B87C;color:#1a7d4f;max-width:92%';div.textContent='Negocio fechado! Os contatos diretos foram liberados. Finalizem fora da plataforma.';msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight}
+  });
+}
+
+if(tok&&uid){
+  fetch(SB+'/auth/v1/user',{headers:{'apikey':SK,'Authorization':'Bearer '+tok}}).then(function(r){return r.json()}).then(function(u){
+    if(u&&u.id)initApp(u);else{localStorage.removeItem('nexo_tok');localStorage.removeItem('nexo_uid')}
+  }).catch(function(){});
+}
+</script>
+</body>
+</html>
